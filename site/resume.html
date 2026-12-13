@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f3ee" />
+    <title>简历 · Gala 的技术博客</title>
+    <meta name="description" content="丁明鉴 — 车灯嵌入式软件工程师。项目经历、教育背景、技能与成果。" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c0f'/%3E%3Cpath d='M11 9c5 0 9 3.1 9 7s-4 7-9 7v-4c-2.6 0-4.5-1.3-4.5-3s1.9-3 4.5-3V9Z' fill='%23ffb04a'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">丁明鉴</span>
+          <span class="brand-role">车灯嵌入式</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html#projects">项目</a>
+          <a href="notes.html">经验库</a>
+          <a href="resume.html" aria-current="page">简历</a>
+          <a href="index.html#contact">联系</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5A6.6 6.6 0 0 1 12 3.5Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M12 2.4v2M12 19.6v2M2.4 12h2M19.6 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="resume">
+      <div class="wrap resume-grid">
+        <aside class="resume-aside">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Resume</p>
+          <h1 class="resume-name">丁明鉴</h1>
+          <p class="resume-role">嵌入式软件工程师<br /><span>汽车照明 · 车身电子</span></p>
+
+          <dl class="resume-meta">
+            <div>
+              <dt>邮箱</dt>
+              <dd><a href="mailto:1509907480@qq.com">1509907480@qq.com</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/dmjsheng" target="_blank" rel="noreferrer">dmjsheng</a></dd>
+            </div>
+            <div>
+              <dt>CSDN</dt>
+              <dd>
+                <a href="https://blog.csdn.net/DanielMacieJay" target="_blank" rel="noreferrer"
+                  >DanielMacieJay</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>公众号</dt>
+              <dd>小小嘎啦</dd>
+            </div>
+            <div>
+              <dt>所在地</dt>
+              <dd>江苏淮安</dd>
+            </div>
+          </dl>
+
+          <p class="resume-print-hint">想存成 PDF？浏览器里按 Ctrl + P，选“另存为 PDF”就行，排版已经适配打印。</p>
+
+          <a class="btn btn-ghost resume-back" href="index.html">← 回到首页</a>
+        </aside>
+
+        <div class="resume-main">
+          <section class="resume-section">
+            <h2>概述</h2>
+            <p class="resume-lead">
+              2026 届电子信息硕士，现在做车灯嵌入式软件：PWM 调光、ADC 采样与迟滞判断、故障反馈，
+              以及把量产阶段的偶发问题追到根因——最高追到过编译器生成的汇编。
+              习惯把每次调试按“现象 → 假设 → 验证 → 根因 → 规则”记成文档。
+            </p>
+          </section>
+
+          <section class="resume-section">
+            <h2>工作经历</h2>
+            <article class="entry">
+              <header class="entry-head">
+                <div>
+                  <h3>嵌入式软件工程师</h3>
+                  <p class="entry-org">某汽车照明企业（Tier 1 供应商）</p>
+                </div>
+                <span class="entry-date">2026 — 至今</span>
+              </header>
+              <ul class="entry-points">
+                <li>独立负责 HZ114 前灯、LEV01 背门灯、A158 日行灯三个纯硬线车灯项目的软件实现（C 语言、裸机）。</li>
+                <li>负责 PWM 调光、ADC 采样滤波与高低温保护、灯板使能时序、故障反馈与状态机。</li>
+                <li>参与软硬件联调与产线问题定位，推动驱动 IC 分压网络、开关频率等硬件设计变更。</li>
+                <li>平台跨度：CPS 芯弦 32 位、云途、BAT 中微、芯旺微 8 位。</li>
+              </ul>
+            </article>
+          </section>
+
+          <section class="resume-section">
+            <h2>项目经历</h2>
+
+            <article class="entry">
+              <header class="entry-head">
+                <div>
+                  <h3>HZ114 前灯 <span class="entry-tag">小批量</span></h3>
+                  <p class="entry-org">转向 / 位置 / 制动灯 · IS32LT3953B 恒流驱动 + BUCK</p>
+                </div>
+                <span class="entry-date">2026</span>
+              </header>
+              <ul class="entry-points">
+                <li>实现 PWM 调光、ADC 采样滤波与过压关断迟滞，保证低压段与高压段阈值一致。</li>
+                <li>定位「冷启动首次点亮微亮」：设计 6 组对照实验逐一排除初始化、供电时序、寄存器顺序，把问题收敛到 PWM 从 0 到 100% 的阶跃。</li>
+                <li>定位「18.5V 冷启动打嗝」：用 <code>VOUT_MIN = Vin × tON_MIN × fSW</code> 算出导通时间已触底，推动 RTON 由 249k 改为 420k。</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-head">
+                <div>
+                  <h3>LEV01 背门灯 <span class="entry-tag">量产</span></h3>
+                  <p class="entry-org">转向灯 / 流水灯 · NSL21916 驱动</p>
+                </div>
+                <span class="entry-date">2026</span>
+              </header>
+              <ul class="entry-points">
+                <li>小批量阶段出现「转向灯随机点不亮」，常亮与报文流水均可能触发，加热后更易复现。</li>
+                <li>与硬件一起排查到驱动 IC 的 EN 脚与内部 LDO 漏电路径，最终定位为分压电阻挂错网络，推动改板并完成量产导入。</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-head">
+                <div>
+                  <h3>A158 日行灯 <span class="entry-tag">量产</span></h3>
+                  <p class="entry-org">日行灯 / 位置灯 · 芯旺微 KF8 8 位 MCU</p>
+                </div>
+                <span class="entry-date">2026</span>
+              </header>
+              <ul class="entry-points">
+                <li>在资源受限的 8 位平台上实现 16 点滑动平均、DRL 有效性判断与共享引脚状态机。</li>
+                <li>定位周期性闪灯：从现象反推到 KF8 编译器把缓存地址低字节当成 ADC 读数写入，用汇编对比确认后以 <code>static volatile</code> 规避并复测验证。</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-head">
+                <div>
+                  <h3>声源跟踪智能小车</h3>
+                  <p class="entry-org">硕士项目 · 51 单片机 · 麦克风阵列 + 红外 + 电机驱动</p>
+                </div>
+                <span class="entry-date">2024</span>
+              </header>
+              <ul class="entry-points">
+                <li>独立完成硬件架构、器件选型、原理图与 PCB，以及从电源、传感到控制执行的固件。</li>
+                <li>针对晶振与 MIC 等敏感信号区域做抗干扰优化，完成 DRC 检查与电气性能验证。</li>
+              </ul>
+            </article>
+
+            <article class="entry">
+              <header class="entry-head">
+                <div>
+                  <h3>全数字控制单端反激式 AC-DC 隔离电源</h3>
+                  <p class="entry-org">硕士项目 · STM32 · ADC 采样 + PWM 闭环</p>
+                </div>
+                <span class="entry-date">2024</span>
+              </header>
+              <ul class="entry-points">
+                <li>设计单端反激主功率回路、隔离驱动、辅助供电与输出采样；STM32 实现电压电流采样与 PWM 输出控制。</li>
+                <li>分析开关频率、匝比、原边电感等关键参数，优化高频电流回路与采样路径布局。</li>
+              </ul>
+            </article>
+          </section>
+
+          <section class="resume-section">
+            <h2>教育背景</h2>
+            <article class="entry entry-compact">
+              <header class="entry-head">
+                <div>
+                  <h3>淮安大学 · 电子信息工程学院</h3>
+                  <p class="entry-org">硕士 · 电子信息 · 专业排名前 30% · 校一等奖学金</p>
+                </div>
+                <span class="entry-date">2023.09 — 2026.06</span>
+              </header>
+            </article>
+            <article class="entry entry-compact">
+              <header class="entry-head">
+                <div>
+                  <h3>武汉晴川学院 · 计算机学院</h3>
+                  <p class="entry-org">本科 · 计算机 · 专业前 5% · 优秀毕业生</p>
+                </div>
+                <span class="entry-date">2019.09 — 2023.06</span>
+              </header>
+            </article>
+          </section>
+
+          <section class="resume-section">
+            <h2>技能</h2>
+            <dl class="skill-list">
+              <div>
+                <dt>嵌入式 C</dt>
+                <dd>裸机分层驱动、状态机、滑动滤波、静态内存分配、结构化命名与注释规范</dd>
+              </div>
+              <div>
+                <dt>MCU</dt>
+                <dd>CPS 芯弦 / 云途 / BAT 中微 / 芯旺微 8 位 / STM32 / ESP32</dd>
+              </div>
+              <div>
+                <dt>工具链</dt>
+                <dd>Keil5、GCC + CMake + Ninja、Ozone、VS Code、Git</dd>
+              </div>
+              <div>
+                <dt>硬件</dt>
+                <dd>Altium Designer、嘉立创 EDA、Multisim、示波器 / 万用表；能独立看原理图、量波形</dd>
+              </div>
+              <div>
+                <dt>在学</dt>
+                <dd>CAN / LIN 报文收发与超时处理、Bootloader / UDS 刷写、KL15 上下电与休眠</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="resume-section">
+            <h2>成果与写作</h2>
+            <ul class="plain-list">
+              <li>学术论文 5 篇：《计算机工程与应用》、Analytical Methods、《计算机应用》、IEEE 会议（第二 / 第三作者）</li>
+              <li>发明专利 1 项：一种融合 SPD-HSFPN-RVB 的轻量化图像检测方法及系统（第一作者）</li>
+              <li>第十六届蓝桥杯 EDA 设计与开发 · 江苏赛区三等奖</li>
+              <li>
+                CSDN 技术博客 1w+ 阅读；
+                <a href="notes.html">本站经验库</a>持续记录车灯软件的调试过程
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 丁明鉴 · Gala 的技术博客</span>
+        <span class="muted">网页版简历 · 手机号仅通过邮件提供</span>
+        <span class="muted">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">苏ICP备2026096497号-2</a>
+          <a
+            class="beian"
+            href="https://beian.mps.gov.cn/#/query/webSearch?code=32081202000827"
+            target="_blank"
+            rel="noreferrer"
+            ><img src="assets/beian.png" alt="" width="16" height="18" />苏公网安备32081202000827号</a
+          >
+        </span>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

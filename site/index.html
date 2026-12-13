@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0c0f" />
+    <title>Gala 的技术博客 · 丁明鉴 | 车灯嵌入式软件</title>
+    <meta
+      name="description"
+      content="丁明鉴，车灯嵌入式软件工程师。PWM 调光、ADC 采样与迟滞判断、故障诊断，以及量产问题的根因定位。"
+    />
+    <meta property="og:title" content="Gala 的技术博客 · 丁明鉴" />
+    <meta
+      property="og:description"
+      content="做车灯的嵌入式软件：把灯点亮，也把灯为什么这么亮弄清楚。"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c0f'/%3E%3Cpath d='M11 9c5 0 9 3.1 9 7s-4 7-9 7v-4c-2.6 0-4.5-1.3-4.5-3s1.9-3 4.5-3V9Z' fill='%23ffb04a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+      <script>
+      /* 在首帧之前定下主题，避免刷白/闪一下 */
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("theme");
+          var s = localStorage.getItem("dmj-theme");
+          var t = q === "dark" || q === "light" ? q : s === "dark" || s === "light" ? s : "light";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav" id="nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">丁明鉴</span>
+          <span class="brand-role">车灯嵌入式</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#projects">项目</a>
+          <a href="notes.html">经验库</a>
+          <a href="resume.html">简历</a>
+          <a href="#contact">联系</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5A6.6 6.6 0 0 1 12 3.5Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M12 2.4v2M12 19.6v2M2.4 12h2M19.6 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot" aria-hidden="true"></span>嵌入式软件工程师 · 汽车照明</p>
+            <h1>调试一个灯<br /><em>比点亮它更花时间。</em></h1>
+            <p class="lead">
+              2026 届硕士，现在在一家车灯厂写嵌入式软件：PWM 调光、ADC 采样与迟滞判断、故障反馈，
+              以及把「灯不亮、灯乱闪」这类问题追到根因——有时候要一路追到编译器生成的汇编。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">看项目</a>
+              <a class="btn btn-ghost" href="notes.html">进经验库</a>
+              <a class="btn btn-ghost" href="resume.html">简历</a>
+            </div>
+          </div>
+
+          <aside class="spec" aria-label="快速信息">
+            <div class="spec-head">
+              <span>SPEC</span>
+              <span class="spec-live"><i aria-hidden="true"></i>在职</span>
+            </div>
+            <dl class="spec-list">
+              <div><dt>方向</dt><dd>汽车照明 · 车身电子</dd></div>
+              <div><dt>语言</dt><dd>C（裸机 / 静态分配）</dd></div>
+              <div><dt>平台</dt><dd>CPS 芯弦 · 云途 · BAT 中微</dd></div>
+              <div><dt>也在用</dt><dd>芯旺微 8 位 · STM32 · ESP32</dd></div>
+              <div><dt>工具链</dt><dd>Keil5 · GCC/CMake · Ozone</dd></div>
+              <div><dt>正在补</dt><dd>CAN / LIN · Bootloader · 低功耗</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="wrap">
+          <ul class="stats" aria-label="关键数字">
+            <li>
+              <strong>3</strong>
+              <span>在研 / 量产车灯项目</span>
+            </li>
+            <li>
+              <strong>3<span class="plus">+</span></strong>
+              <span>车规 MCU 平台</span>
+            </li>
+            <li>
+              <strong>5</strong>
+              <span>学术论文 · 1 项发明专利</span>
+            </li>
+            <li>
+              <strong>1w<span class="plus">+</span></strong>
+              <span>CSDN 技术博客阅读</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section class="section" id="projects">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>项目</h2>
+            <p class="sec-note">目前都是纯硬线项目，没有 CAN / LIN 和 Bootloader；位置先留着，后面往里加。</p>
+          </div>
+
+          <div class="project-grid">
+            <article class="project">
+              <header class="project-head">
+                <h3>HZ114 前灯</h3>
+                <span class="status status-wip">小批量</span>
+              </header>
+              <p class="project-sub">转向 · 位置 · 制动灯</p>
+              <p class="project-desc">
+                恒流驱动选型是 IS32LT3953B，配 BUCK 供电。负责 PWM 调光、ADC 采样滤波与过压关断迟滞、
+                灯板使能时序，以及和前装硬件一起把「冷启动微亮」「18.5V 打嗝」这类怪现象拆开。
+              </p>
+              <ul class="tags">
+                <li>PWM 调光</li>
+                <li>ADC + 迟滞</li>
+                <li>恒流驱动</li>
+                <li>软硬件联调</li>
+              </ul>
+            </article>
+
+            <article class="project">
+              <header class="project-head">
+                <h3>LEV01 背门灯</h3>
+                <span class="status status-ok">量产</span>
+              </header>
+              <p class="project-sub">转向 · 流水灯</p>
+              <p class="project-desc">
+                小批量阶段出现「转向灯有时点不亮」：同一个件，常亮能亮、发报文流水也能亮，就是随机不亮。
+                跟着硬件一路查到驱动 IC 的 EN 与内部 LDO 漏电路径，最后是分压电阻挂错了网络。
+              </p>
+              <ul class="tags">
+                <li>产线不良定位</li>
+                <li>驱动 IC 时序</li>
+                <li>量产导入</li>
+              </ul>
+            </article>
+
+            <article class="project">
+              <header class="project-head">
+                <h3>A158 日行灯</h3>
+                <span class="status status-ok">量产</span>
+              </header>
+              <p class="project-sub">日行灯 · 位置灯</p>
+              <p class="project-desc">
+                芯旺微 8 位平台，资源紧。做了 16 点滑动平均、DRL 有效性判断和共用引脚的状态机；
+                后来遇到周期闪灯，一路追到 KF8 编译器把缓存地址的低字节写进了数据。
+              </p>
+              <ul class="tags">
+                <li>8 位 MCU</li>
+                <li>滑动平均</li>
+                <li>编译器问题</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="roadmap">
+            <p class="roadmap-title">下一步要补进项目里的能力</p>
+            <ul class="chips">
+              <li>CAN / LIN 报文收发与超时监控</li>
+              <li>Bootloader / UDS 刷写</li>
+              <li>KL15 上下电与休眠</li>
+              <li>DTC 故障码管理</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NOTES ============ -->
+      <section class="section section-alt" id="notes-preview">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>经验库</h2>
+            <p class="sec-note">每篇都按「现象 → 假设 → 验证 → 根因 → 结论」写，不写没有实测支撑的结论。</p>
+          </div>
+
+          <ul class="note-list">
+            <li class="note">
+              <a href="notes/a158-drl-flash.html">
+                <span class="note-meta">A158 · 芯旺微 KF8</span>
+                <span class="note-title">改一个数字，日行灯开始闪：编译器把缓存地址写进了数据</span>
+                <span class="note-teaser">16 点滑动平均的账本被写错了一位，16 轮之后合计开始偏——所以它隔一会儿才闪。</span>
+                <span class="note-tags"><i>编译器</i><i>8 位 MCU</i></span>
+              </a>
+            </li>
+            <li class="note">
+              <a href="notes/a158-drl-flash.html">
+                <span class="note-meta">HZ114 V1.3 · IS32LT3953B</span>
+                <span class="note-title">18.5V 冷启动打嗝：最小导通时间给驱动 IC 划了一条线</span>
+                <span class="note-teaser">VOUT_MIN = Vin × tON_MIN × fSW，820kHz 下算出来 2.29V，而制动灯串压根本不到这个数。</span>
+                <span class="note-tags"><i>开关电源</i><i>硬件</i></span>
+              </a>
+            </li>
+            <li class="note">
+              <a href="notes/a158-drl-flash.html">
+                <span class="note-meta">CPS32K212 · 构建</span>
+                <span class="note-title">链接脚本多算了 2KB：复位瞬间就进 HardFault</span>
+                <span class="note-teaser">物理 RAM 只有 6KB，却套了 8KB 的模板，栈顶算到 0x20002000。main() 一行都没跑到。</span>
+                <span class="note-tags"><i>链接脚本</i><i>调试</i></span>
+              </a>
+            </li>
+            <li class="note">
+              <a href="notes/a158-drl-flash.html">
+                <span class="note-meta">LEV01 · NSL21916</span>
+                <span class="note-title">量产才暴露的「点不亮」：电阻挂错了网络</span>
+                <span class="note-teaser">R96 挂在芯片内部 LDO 输出的网络上，而 LDO 又被 EN 控制——于是点亮变成了一件随机的事。</span>
+                <span class="note-tags"><i>量产</i><i>驱动 IC</i></span>
+              </a>
+            </li>
+            <li class="note">
+              <a href="notes/a158-drl-flash.html">
+                <span class="note-meta">联调流程 · 教训</span>
+                <span class="note-title">那块板子上根本没有那颗管子</span>
+                <span class="note-teaser">拿着 Ozone 数据推了三套理论，画了测点表，最后发现板子被拆过件。现在联调记录里多了一栏「测试板状态」。</span>
+                <span class="note-tags"><i>协作</i><i>流程</i></span>
+              </a>
+            </li>
+          </ul>
+          <a class="more" href="notes.html">全部记录 <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section" id="about">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>关于</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-block">
+              <h3>教育</h3>
+              <ul class="timeline">
+                <li>
+                  <span class="t-date">2023.09 — 2026.06</span>
+                  <strong>淮安大学 · 电子信息工程学院</strong>
+                  <span class="t-sub">硕士 · 专业排名前 30% · 校一等奖学金</span>
+                </li>
+                <li>
+                  <span class="t-date">2019.09 — 2023.06</span>
+                  <strong>武汉晴川学院 · 计算机学院</strong>
+                  <span class="t-sub">本科 · 专业前 5% · 优秀毕业生</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="about-block">
+              <h3>技能</h3>
+              <dl class="skill-list">
+                <div><dt>嵌入式 C</dt><dd>分层驱动、状态机、滑动滤波、静态内存分配</dd></div>
+                <div><dt>MCU</dt><dd>CPS 芯弦 / 云途 / BAT 中微 / 芯旺微 8 位 / STM32 / ESP32</dd></div>
+                <div><dt>工具</dt><dd>Keil5、GCC + CMake、Ozone、VS Code、Git</dd></div>
+                <div><dt>硬件</dt><dd>Altium Designer、嘉立创 EDA、Multisim、示波器 / 万用表</dd></div>
+              </dl>
+            </div>
+
+            <div class="about-block">
+              <h3>成果</h3>
+              <ul class="plain-list">
+                <li>学术论文 5 篇：《计算机工程与应用》、Analytical Methods、《计算机应用》、IEEE 会议（二作 / 三作）</li>
+                <li>发明专利 1 项：轻量化图像检测方法及系统（第一作者）</li>
+                <li>第十六届蓝桥杯 EDA 设计与开发 · 江苏赛区三等奖</li>
+                <li>CSDN 技术博客 1w+ 阅读，最高全国排名 5 万</li>
+              </ul>
+            </div>
+
+            <div class="about-block">
+              <h3>备注</h3>
+              <p class="muted">
+                本页项目均为公司实际产品，已隐去客户与主机厂信息；技术细节仅保留可公开的调试过程。
+                经验库里的每一条都来自真实的板子和真实的波形。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section contact" id="contact">
+        <div class="wrap contact-inner">
+          <div>
+            <h2>聊聊灯，或者聊聊代码。</h2>
+            <p class="muted">简历、完整项目文档、以及更多调试记录，邮件里发给你。</p>
+          </div>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:1509907480@qq.com">1509907480@qq.com</a>
+            <a class="btn btn-ghost" href="resume.html">简历</a>
+            <a class="btn btn-ghost" href="https://github.com/dmjsheng" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="https://blog.csdn.net/DanielMacieJay" target="_blank" rel="noreferrer">CSDN</a>
+            <span class="btn btn-static" title="微信搜索：小小嘎啦">公众号 · 小小嘎啦</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 丁明鉴 · Gala 的技术博客</span>
+        <span class="muted">静态站 · 手写 HTML/CSS</span>
+        <span class="muted">
+          <!-- 网站备案号：工信部要求展示并链接 -->
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">苏ICP备2026096497号-2</a>
+          <a
+            class="beian"
+            href="https://beian.mps.gov.cn/#/query/webSearch?code=32081202000827"
+            target="_blank"
+            rel="noreferrer"
+            ><img src="assets/beian.png" alt="" width="16" height="18" />苏公网安备32081202000827号</a
+          >
+        </span>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

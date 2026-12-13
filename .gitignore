@@ -1,0 +1,10 @@
+﻿# 发布产物
+blog-deploy.tar.gz
+*.tar.gz
+
+# 临时文件（截图、探针）
+tmp/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
