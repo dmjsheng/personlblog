@@ -1,9 +1,12 @@
-﻿# 发布产物
+# 发布产物
 blog-deploy.tar.gz
 *.tar.gz
 
 # 临时文件（截图、探针）
 tmp/
+
+# 本机交接文档（含本机路径与素材来源，不公开）
+HANDOFF.md
 
 # 系统垃圾
 .DS_Store
